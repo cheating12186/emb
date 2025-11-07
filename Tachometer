@@ -1,0 +1,33 @@
+sjmp start
+org 0035h
+
+start:  mov P0, #00h
+        setb P3.4
+        mov TMOD, #15h
+        mov TH0, #00h
+        mov TL0, #00h
+        setb TR0
+        acall delay
+        clr TR0
+        mov A, TL0
+        mov B, #5
+        div AB
+        mov P0, A
+
+org 0100h
+delay:  mov R0, #60
+
+repeat0: mov R1, #20
+repeat1: mov TH1, #3Ch
+         mov TL1, #0BCh
+         setb TR1
+
+loop:    jnb TF1, loop
+
+         clr TR1
+         clr TF1
+         djnz R1, repeat1
+         djnz R0, repeat0
+         ret
+
+end
